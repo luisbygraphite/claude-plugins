@@ -1,0 +1,322 @@
+<title>__TITLE__</title>
+<script>
+(function () {
+  var root = document.documentElement;
+  var theme = null;
+  try { theme = localStorage.getItem('ds-theme'); } catch (e) {}
+  if (theme !== 'light' && theme !== 'dark') theme = root.getAttribute('data-theme');
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  root.classList.toggle('dark', theme === 'dark');
+  root.dataset.theme = theme;
+})();
+</script>
+<style>
+/*DS_CSS*/
+
+/* 문서 셸 보조 규칙: 페이지 단위 전환과 표 첫 열 코드 줄바꿈 방지 */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; } }
+:root[data-theme="dark"] { color-scheme: dark; }
+body { background: var(--page-bg); color: var(--body-text); }
+.ds-article-grid[hidden] { display: none !important; }
+.ds-article .ds-pager { margin-top: 48px; }
+.ds-prose .ds-code-sample { margin: 20px 0; }
+.ds-prose .ds-table-wrapper { margin: 20px 0; }
+.ds-table td:first-child code { white-space: nowrap; }
+/* 인라인 코드 글자색: 본문과 구분 기준 */
+.ds-article .ds-prose :not(pre)>code:not(.mo-stage code), .ds-article__lead code { color: var(--color-text-danger-surface); }
+.ds-article .ds-prose a code { color: inherit; }
+/*MO_CSS*/
+</style>
+
+<!--SPRITE-->
+
+<header class="ds-header">
+  <div class="ds-header__inner">
+    <a class="ds-header__logo" href="#top" data-home-link><span class="ds-header__wordmark">__TITLE__</span></a>
+    <div class="ds-header__actions">
+      <!--BUTTON-->
+      <button type="button" id="header-theme-button" class="ds-theme-toggle ds-header__theme" aria-label="밝은 테마와 어두운 테마 전환">
+        <svg data-icon="sun"><use href="#i-sun"/></svg><svg data-icon="moon"><use href="#i-moon"/></svg>
+      </button>
+      <button type="button" class="ds-header__search" data-search-open aria-label="문서 검색" aria-controls="search-overlay" aria-expanded="false"><span>검색</span><svg><use href="#i-search"/></svg></button>
+      <button type="button" id="header-drawer-button" class="ds-header__icon-btn ds-header__burger" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <nav class="ds-nav" aria-label="주요 메뉴"><!--NAV--></nav>
+  </div>
+</header>
+<div class="ds-subnav">
+  <nav class="ds-subnav__nav" aria-label="문서 영역"><!--SUBNAV--></nav>
+</div>
+
+<div class="ds-search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-hidden="true">
+  <div class="ds-search-overlay__backdrop" data-search-close></div>
+  <div class="ds-search-overlay__panel">
+    <h2 id="search-title" class="ds-sr-only">문서 검색</h2>
+    <button type="button" class="ds-search-overlay__close" data-search-close aria-label="검색 닫기"><svg><use href="#i-close"/></svg></button>
+    <div class="ds-search-overlay__field">
+      <label class="ds-sr-only" for="search-input">문서 검색</label>
+      <input id="search-input" class="ds-search-overlay__input" type="text" placeholder="검색어를 입력합니다" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="ds-search-overlay__body">
+      <section class="ds-search-overlay__section" data-search-empty>
+        <h3 class="ds-search-overlay__heading">추천 검색어</h3>
+        <div class="ds-search-overlay__chips"><!--SEARCH_CHIPS--></div>
+      </section>
+      <div data-search-results><!--SEARCH_HITS--></div>
+    </div>
+  </div>
+</div>
+
+<div class="ds-drawer" id="drawer" aria-hidden="true">
+  <div class="ds-drawer__top">
+    <div class="ds-drawer__tabs" role="tablist" aria-label="문서 영역">
+      <button type="button" class="ds-drawer__tab" role="tab" aria-selected="true">문서</button>
+      <button type="button" class="ds-drawer__tab" id="drawer-theme-button" aria-label="테마 전환"><svg data-icon="sun" width="16" height="16"><use href="#i-sun"/></svg><svg data-icon="moon" width="16" height="16"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+  <div class="ds-drawer__panels"><!--DRAWER--></div>
+</div>
+
+<div class="ds-shell" id="top">
+  <aside class="ds-sidebar" aria-label="문서 목록">
+    <nav class="ds-sidebar__nav"><!--SIDEBAR--></nav>
+  </aside>
+
+  <main class="ds-main">
+    <div class="ds-page-container">
+<!--GRIDS-->
+    </div>
+  </main>
+</div>
+
+<div class="ds-toast-region" aria-live="polite"></div>
+
+<script>
+(function () {
+  var doc = document;
+  var root = doc.documentElement;
+  var grids = Array.prototype.slice.call(doc.querySelectorAll('.ds-article-grid[data-page]'));
+  var activeGrid = grids[0];
+  var homeId = grids[0].dataset.page;
+  doc.querySelectorAll('[data-home-link]').forEach(function (a) { a.setAttribute('href', '#' + homeId); });
+
+  function scroller() {
+    var b = doc.body;
+    return b.scrollHeight > b.clientHeight && getComputedStyle(b).overflowY !== 'visible' ? b : (doc.scrollingElement || root);
+  }
+
+  function changeTheme() {
+    var next = root.classList.contains('dark') ? 'light' : 'dark';
+    var css = doc.createElement('style');
+    css.appendChild(doc.createTextNode('*{transition:none!important}'));
+    doc.head.appendChild(css);
+    root.classList.toggle('dark', next === 'dark');
+    root.dataset.theme = next;
+    window.getComputedStyle(css).opacity;
+    doc.head.removeChild(css);
+    try { localStorage.setItem('ds-theme', next); } catch (e) {}
+    requestAnimationFrame(syncToc);
+  }
+  ['header-theme-button', 'drawer-theme-button'].forEach(function (id) {
+    var btn = doc.getElementById(id);
+    if (btn) btn.addEventListener('click', changeTheme);
+  });
+
+  function writeClipboard(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () {});
+    } catch (e) {}
+    return Promise.resolve();
+  }
+  function swapIcon(btn, ok) {
+    var use = btn.querySelector('use');
+    if (use) use.setAttribute('href', ok ? '#i-check' : '#i-copy');
+  }
+  var timers = new WeakMap();
+  function flashCopied(btn) {
+    swapIcon(btn, true);
+    clearTimeout(timers.get(btn));
+    timers.set(btn, setTimeout(function () { swapIcon(btn, false); }, 2000));
+  }
+
+  var region = doc.querySelector('.ds-toast-region');
+  function showToast(text) {
+    var toast = doc.createElement('div');
+    toast.className = 'ds-toast';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = '<span class="ds-toast__icon"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span class="ds-toast__body"></span>';
+    toast.querySelector('.ds-toast__body').textContent = text;
+    region.appendChild(toast);
+    setTimeout(function () { toast.classList.add('is-leaving'); setTimeout(function () { toast.remove(); }, 250); }, 3000);
+  }
+
+  doc.addEventListener('click', function (event) {
+    var sampleBtn = event.target.closest('[data-copy-code]');
+    if (sampleBtn) {
+      var sampleCode = sampleBtn.closest('.ds-code-sample').querySelector('pre code');
+      writeClipboard(sampleCode ? sampleCode.innerText : '').then(function () { flashCopied(sampleBtn); });
+      return;
+    }
+    var pageBtn = event.target.closest('[data-copy-page]');
+    if (pageBtn) {
+      var article = activeGrid.querySelector('[data-article]');
+      writeClipboard(article ? article.innerText : '').then(function () {
+        var label = pageBtn.querySelector('[data-copy-label]');
+        pageBtn.dataset.copied = 'true';
+        if (label) label.textContent = '복사했습니다';
+        setTimeout(function () { pageBtn.dataset.copied = 'false'; if (label) label.textContent = '페이지 복사'; }, 2000);
+      });
+      return;
+    }
+    var anchorBtn = event.target.closest('[data-anchor]');
+    if (anchorBtn) {
+      var url = location.href.split('#')[0] + '#' + anchorBtn.dataset.anchor;
+      writeClipboard(url).then(function () { showToast('링크를 복사했습니다'); });
+    }
+  });
+
+  var tocLinks = [], tocThumb = null, tocBody = null, headings = [];
+  function bindToc() {
+    tocLinks = Array.prototype.slice.call(activeGrid.querySelectorAll('.ds-toc__link'));
+    tocThumb = activeGrid.querySelector('.ds-toc__thumb');
+    tocBody = activeGrid.querySelector('.ds-toc__body');
+    headings = tocLinks.map(function (link) { return doc.getElementById(link.getAttribute('href').slice(1)); });
+  }
+  function syncToc() {
+    if (!tocLinks.length) return;
+    var offset = parseFloat(getComputedStyle(root).getPropertyValue('--docs-scroll-offset')) || 110;
+    var current = 0;
+    headings.forEach(function (h, i) { if (h && h.getBoundingClientRect().top - offset - 8 <= 0) current = i; });
+    var se = scroller();
+    if (se.scrollTop + se.clientHeight >= se.scrollHeight - 2) current = headings.length - 1;
+    tocLinks.forEach(function (link, i) {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+    var active = tocLinks[current];
+    if (tocThumb && tocBody && active) {
+      var top = active.getBoundingClientRect().top - tocBody.getBoundingClientRect().top;
+      tocThumb.style.height = active.offsetHeight + 'px';
+      tocThumb.style.transform = 'translateY(' + top + 'px)';
+    }
+  }
+  var ticking = false;
+  doc.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { syncToc(); ticking = false; });
+  }, { capture: true, passive: true });
+  window.addEventListener('resize', syncToc);
+
+  function setCurrent(selector, on) {
+    doc.querySelectorAll(selector).forEach(function (a) {
+      if (on(a)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function showPage(id) {
+    grids.forEach(function (g) { g.hidden = g.dataset.page !== id; if (!g.hidden) activeGrid = g; });
+    var group = activeGrid.dataset.group;
+    setCurrent('[data-page-link]', function (a) { return a.dataset.pageLink === id; });
+    setCurrent('[data-group-link]', function (a) { return a.dataset.groupLink === group; });
+    setCurrent('[data-nav-scope]', function (a) { return (a.dataset.navScope === 'home') === (group === 'home'); });
+    doc.querySelectorAll('[data-group-link] .ds-subnav__bar').forEach(function (bar) {
+      bar.hidden = bar.parentElement.dataset.groupLink !== group;
+    });
+    var title = activeGrid.querySelector('.ds-article__title');
+    var siteTitle = doc.querySelector('.ds-header__wordmark').textContent;
+    if (title) doc.title = title.textContent + ' | ' + siteTitle;
+    bindToc();
+  }
+  function route() {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    var pageGrid = grids.filter(function (g) { return g.dataset.page === hash; })[0] || null;
+    var target = !pageGrid && hash ? doc.getElementById(hash) : null;
+    var grid = pageGrid || (target ? target.closest('.ds-article-grid') : null) || grids[0];
+    showPage(grid.dataset.page);
+    if (target && grid.contains(target)) target.scrollIntoView();
+    else scroller().scrollTop = 0;
+    requestAnimationFrame(syncToc);
+  }
+  window.addEventListener('hashchange', route);
+
+  doc.querySelectorAll('.ds-nav__item').forEach(function (item) {
+    var link = item.querySelector('[aria-haspopup]');
+    if (!link) return;
+    item.addEventListener('mouseleave', function () { item.classList.remove('is-open'); });
+    link.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown') { event.preventDefault(); item.classList.add('is-open'); var first = item.querySelector('.ds-nav__menu-item'); if (first) first.focus(); }
+    });
+    item.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { item.classList.remove('is-open'); link.focus(); }
+    });
+  });
+
+  var overlay = doc.getElementById('search-overlay');
+  var searchInput = doc.getElementById('search-input');
+  var lastFocus = null;
+  function openSearch() {
+    lastFocus = doc.activeElement;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    root.classList.add('has-search-open');
+    doc.querySelectorAll('[data-search-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+    filterHits();
+    setTimeout(function () { searchInput.focus(); }, 0);
+  }
+  function closeSearch() {
+    if (!overlay.classList.contains('is-open')) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    root.classList.remove('has-search-open');
+    doc.querySelectorAll('[data-search-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function filterHits() {
+    var q = searchInput.value.trim().toLowerCase();
+    doc.querySelectorAll('.ds-search-overlay__hit').forEach(function (hit) {
+      var text = (hit.textContent + ' ' + (hit.dataset.keywords || '')).toLowerCase();
+      hit.hidden = q === '' || text.indexOf(q) === -1;
+    });
+    doc.querySelector('[data-search-empty]').hidden = q !== '';
+  }
+  doc.querySelectorAll('[data-search-open]').forEach(function (b) { b.addEventListener('click', openSearch); });
+  overlay.querySelectorAll('[data-search-close]').forEach(function (b) { b.addEventListener('click', closeSearch); });
+  overlay.querySelectorAll('.ds-search-overlay__chip').forEach(function (chip) {
+    chip.addEventListener('click', function () { searchInput.value = chip.dataset.query; filterHits(); searchInput.focus(); });
+  });
+  overlay.querySelectorAll('.ds-search-overlay__hit').forEach(function (hit) { hit.addEventListener('click', closeSearch); });
+  searchInput.addEventListener('input', filterHits);
+
+  var drawer = doc.getElementById('drawer');
+  var burger = doc.getElementById('header-drawer-button');
+  function closeDrawer() {
+    if (!drawer.classList.contains('is-open')) return;
+    drawer.classList.remove('is-open');
+    drawer.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    root.classList.remove('has-search-open');
+  }
+  burger.addEventListener('click', function () {
+    var open = !drawer.classList.contains('is-open');
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    root.classList.toggle('has-search-open', open);
+  });
+  drawer.querySelectorAll('.ds-drawer__link').forEach(function (a) { a.addEventListener('click', closeDrawer); });
+
+  doc.addEventListener('keydown', function (event) {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (overlay.classList.contains('is-open')) closeSearch(); else openSearch();
+      return;
+    }
+    if (event.key === 'Escape') { closeSearch(); closeDrawer(); }
+  });
+
+  route();
+  if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(syncToc);
+})();
+</script>

@@ -1,0 +1,53 @@
+{
+  "title": "메타커머스 MCP",
+  "home": "overview",
+  "nav": [
+    {
+      "label": "홈",
+      "href": "#overview"
+    },
+    {
+      "label": "문서",
+      "menu": "groups"
+    }
+  ],
+  "button": {
+    "label": "개발 관리자",
+    "href": "https://admin-dj.meta-commerce.co.kr/"
+  },
+  "searchChips": [
+    "Authenticate",
+    "mcpb",
+    "ping",
+    "엑셀"
+  ],
+  "groups": [
+    {
+      "id": "install",
+      "label": "설치",
+      "desc": "Claude Code와 Claude 앱 연결",
+      "pages": [
+        "cli",
+        "app"
+      ]
+    },
+    {
+      "id": "use",
+      "label": "사용",
+      "desc": "질문 작성법과 활용 예시",
+      "pages": [
+        "ask",
+        "examples"
+      ]
+    },
+    {
+      "id": "help",
+      "label": "문제 해결",
+      "desc": "연결 오류와 대처",
+      "pages": [
+        "trouble"
+      ]
+    }
+  ],
+  "search": "메타커머스 관리자 MCP를 Claude Code나 Claude 데스크톱 앱에 연결해 쓰는 법을 정리한 개발자 문서 사이트. 설치, 로그인, 질문 작성, 활용 예시, 문제 해결을 사이드바와 목차가 있는 문서 화면과 여러 커서가 움직이는 시연 애니메이션으로 보여 준다. 사용 설명서, 설치 안내."
+}

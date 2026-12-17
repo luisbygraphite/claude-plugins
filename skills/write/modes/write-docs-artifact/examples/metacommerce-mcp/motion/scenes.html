@@ -1,0 +1,107 @@
+<!-- scene:overview -->
+<figure class="mo" data-scene="overview" style="--h:360px">
+<div class="mo-stage" role="img" aria-label="MD, 물류, CS, 정산 담당자 네 명의 커서가 각자 질문 카드를 metacommerce MCP 서버로 끌어다 놓고, 서버가 조회한 결과를 각자 받는 그림">
+<div class="ov">
+<div class="ov-row ov-q">
+<span class="mo-chip">10월 2일 매출</span>
+<span class="mo-chip">출고 지연</span>
+<span class="mo-chip">클레임 사유</span>
+<span class="mo-chip">입점사 정산</span>
+</div>
+<div class="ov-mid"><div class="ov-hub"><b>metacommerce</b><small>MCP 서버</small></div><code class="ov-tool"></code></div>
+<div class="ov-row ov-a">
+<div class="ov-res mo-x"><small>카테고리 매출</small><b>1,108,590원</b></div>
+<div class="ov-res mo-x"><small>미출고 품목</small><b>1,868건</b></div>
+<div class="ov-res mo-x"><small>클레임</small><b>51건</b></div>
+<div class="ov-res mo-x"><small>정산 예정</small><b>업체별 합계</b></div>
+</div>
+</div>
+<div class="mo-cur" data-c="1"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>MD</span></div>
+<div class="mo-cur" data-c="2"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>물류</span></div>
+<div class="mo-cur" data-c="3"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>CS</span></div>
+<div class="mo-cur" data-c="4"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>정산</span></div>
+</div>
+</figure>
+<!-- scene:cli -->
+<figure class="mo" data-scene="cli" style="--h:380px">
+<div class="mo-stage" role="img" aria-label="터미널에서 서버 등록 명령을 실행하고, /mcp 메뉴의 Authenticate를 눌러 브라우저에서 로그인한 뒤 ping으로 연결을 확인하는 그림">
+<div class="mo-win term"><div class="mo-wbar"><i></i><i></i><i></i><span>터미널</span></div><div class="term-body"></div></div>
+<div class="mo-win mo-login mo-x"><div class="mo-wbar"><i></i><i></i><i></i><span>admin-dj.meta-commerce.co.kr</span></div><div class="lg-body"><b>관리자 로그인</b><label>로그인 ID</label><div class="mo-in"></div><label>비밀번호</label><div class="mo-in"></div><div class="mo-pbtn">로그인</div><div class="lg-ok mo-x">Authorization successful!</div></div></div>
+<div class="mo-cur" data-c="1"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>나</span></div>
+</div>
+</figure>
+<!-- scene:app -->
+<figure class="mo" data-scene="app" style="--h:400px">
+<div class="mo-stage" role="img" aria-label="다운로드 폴더의 .mcpb 파일을 더블클릭하고, Claude 앱 설치 창에서 설치를 두 번 누른 뒤, 로그인하고 ping 권한을 한 번 허용하는 그림">
+<div class="mo-win fd"><div class="mo-wbar"><i></i><i></i><i></i><span>다운로드</span></div><div class="fd-body"><div class="fd-file"><div class="fd-ic">MCPB</div><span>메타커머스_MCP_사내망.mcpb</span></div></div></div>
+<div class="mo-win cl"><div class="mo-wbar"><i></i><i></i><i></i><span>Claude</span></div><div class="cl-body">
+<div class="cl-chat"></div>
+<div class="cl-dlg d1 mo-x"><b>메타커머스 관리자 MCP (사내망)</b><p>주문, 상품, 매출, 클레임, 정산 자료를 조회합니다. 사내망에서만 접속됩니다.</p><div class="acts"><span class="mo-pbtn">설치</span></div></div>
+<div class="cl-dlg d2 mo-x"><b>확장 프로그램을 설치하시겠습니까?</b><p>이 데스크톱 확장 프로그램이 컴퓨터에 설치되며 Claude가 사용할 수 있게 됩니다.</p><div class="acts"><span class="mo-sbtn">취소</span><span class="mo-pbtn">설치</span></div></div>
+<div class="cl-dlg cl-ext mo-x"><b>메타커머스 관리자 MCP (사내망)</b><div class="ext-row"><span class="mo-tog"></span><span>사용 중</span></div></div>
+<div class="cl-perm mo-x"><b>Claude가 계속하려면 권한이 필요합니다</b><small>메타커머스 관리자 MCP (사내망)의 Ping</small><div class="acts"><span class="mo-sbtn">거부</span><span class="mo-sbtn">항상 허용</span><span class="mo-pbtn">한 번 허용</span></div></div>
+</div></div>
+<div class="mo-win mo-login mo-x"><div class="mo-wbar"><i></i><i></i><i></i><span>admin-dj.meta-commerce.co.kr</span></div><div class="lg-body"><b>관리자 로그인</b><label>로그인 ID</label><div class="mo-in"></div><label>비밀번호</label><div class="mo-in"></div><div class="mo-pbtn">로그인</div><div class="lg-ok mo-x">Authorization successful!</div></div></div>
+<div class="mo-cur" data-c="1"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>나</span></div>
+</div>
+</figure>
+<!-- scene:ask -->
+<figure class="mo" data-scene="ask" style="--h:370px">
+<div class="mo-stage" role="img" aria-label="날짜, 집계 단위, 출력 형식 조각을 질문 입력창의 빈칸에 끌어다 놓아 질문을 완성하고, 카테고리 대분류별 매출 비중 막대가 나타나는 그림">
+<div class="ask">
+<div class="ask-pool">
+<span class="mo-chip" data-s="d" data-v="10월 2일 결제 기준"><em>날짜</em>10월 2일 결제 기준</span>
+<span class="mo-chip"><em>날짜</em>최근 30일</span>
+<span class="mo-chip" data-s="u" data-v="카테고리 대분류별"><em>단위</em>카테고리 대분류별</span>
+<span class="mo-chip"><em>단위</em>업체별로</span>
+<span class="mo-chip" data-s="f" data-v="표로"><em>형식</em>표로</span>
+<span class="mo-chip"><em>형식</em>엑셀로 저장</span>
+</div>
+<div class="ask-in"><span class="slot" data-s="d">날짜</span><span class="slot" data-s="u">단위</span><span>매출 비중을</span><span class="slot" data-s="f">형식</span><span>보여 줘</span><span class="mo-pbtn">전송</span></div>
+<div class="ask-out mo-x">
+<code class="pill">metacommerce: admin-category-sales</code>
+<p>결제 품목 118건, 매출 1,108,590원. 미입금, 취소완료, 반품완료 27건 제외</p>
+<div class="rows">
+<div class="row"><span>명품/수입의류1</span><span class="bar"><i data-w="1"></i></span><em>79.0%</em></div>
+<div class="row"><span>여성의류</span><span class="bar"><i data-w=".197"></i></span><em>15.6%</em></div>
+<div class="row"><span>가구/인테리어</span><span class="bar"><i data-w=".044"></i></span><em>3.5%</em></div>
+<div class="row"><span>대카테고리_msz</span><span class="bar"><i data-w=".023"></i></span><em>1.8%</em></div>
+</div>
+</div>
+</div>
+<div class="mo-cur" data-c="1"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>나</span></div>
+</div>
+</figure>
+<!-- scene:examples -->
+<figure class="mo" data-scene="examples" style="--h:380px">
+<div class="mo-stage" role="img" aria-label="일일보고서 요청을 보내면 Claude 커서가 매출, 재고, 클레임, 프로모션, 고객 문의 시트를 차례로 만들어 채우고, 완성된 엑셀 파일을 MD 커서가 여는 그림">
+<div class="xl">
+<div class="xl-q"><span></span></div>
+<div class="mo-win xl-win"><div class="mo-wbar"><i></i><i></i><i></i><span>메타커머스_MD_일일보고서_20261002.xlsx</span></div>
+<div class="xl-grid">
+<b>구분</b><b>당일</b><b>전일</b><b>전주 같은 요일</b>
+<span class="cell"><i style="--w:.7"></i></span><span class="cell"><i style="--w:.9"></i></span><span class="cell"><i style="--w:.6"></i></span><span class="cell"><i style="--w:.8"></i></span>
+<span class="cell"><i style="--w:.5"></i></span><span class="cell"><i style="--w:.7"></i></span><span class="cell"><i style="--w:.85"></i></span><span class="cell"><i style="--w:.55"></i></span>
+<span class="cell"><i style="--w:.8"></i></span><span class="cell"><i style="--w:.6"></i></span><span class="cell"><i style="--w:.75"></i></span><span class="cell"><i style="--w:.9"></i></span>
+<span class="cell"><i style="--w:.6"></i></span><span class="cell"><i style="--w:.8"></i></span><span class="cell"><i style="--w:.5"></i></span><span class="cell"><i style="--w:.65"></i></span>
+<span class="cell"><i style="--w:.75"></i></span><span class="cell"><i style="--w:.55"></i></span><span class="cell"><i style="--w:.9"></i></span><span class="cell"><i style="--w:.7"></i></span>
+</div>
+<div class="xl-tabs"><span class="xt mo-x">매출</span><span class="xt mo-x">재고</span><span class="xt mo-x">클레임</span><span class="xt mo-x">프로모션</span><span class="xt mo-x">고객 문의</span></div>
+</div>
+<div class="xl-file mo-x"><span class="xl-ic">XLSX</span><span>메타커머스_MD_일일보고서_20261002.xlsx</span></div>
+</div>
+<div class="mo-cur" data-c="1"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>Claude</span></div>
+<div class="mo-cur" data-c="2"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>MD</span></div>
+</div>
+</figure>
+<!-- scene:trouble -->
+<figure class="mo" data-scene="trouble" style="--h:340px">
+<div class="mo-stage" role="img" aria-label="VPN이 꺼진 상태에서 ping을 보내면 응답이 없고, VPN을 켠 뒤 다시 보내면 서버 시각이 돌아오는 그림">
+<div class="tr">
+<div class="tr-bar"><span>VPN</span><span class="tr-st">연결 안 됨</span><span class="mo-tog"></span></div>
+<div class="tr-chat"></div>
+<div class="ask-in"><span>메타커머스 MCP ping 해 줘</span><span class="mo-pbtn">전송</span></div>
+</div>
+<div class="mo-cur" data-c="1"><svg viewBox="0 0 16 20"><path d="M1 1v15l4-4 3 7 3-1-3-7h6z"/></svg><span>나</span></div>
+</div>
+</figure>

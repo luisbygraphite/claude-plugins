@@ -1,0 +1,11 @@
+{
+  "title": "위반 원고 검사",
+  "home": "home",
+  "nav": [
+    { "label": "홈", "href": "#home" },
+    { "label": "문서", "menu": "groups" }
+  ],
+  "groups": [
+    { "id": "start", "label": "시작하기", "desc": "위반 예시", "pages": ["bad"] }
+  ]
+}

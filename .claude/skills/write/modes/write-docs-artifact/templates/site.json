@@ -1,0 +1,29 @@
+{
+  "title": "예제 서비스 개발 문서",
+  "home": "home",
+  "nav": [
+    {
+      "label": "홈",
+      "href": "#home"
+    },
+    {
+      "label": "문서",
+      "menu": "groups"
+    }
+  ],
+  "searchChips": [
+    "설치",
+    "환경 변수"
+  ],
+  "groups": [
+    {
+      "id": "start",
+      "label": "시작하기",
+      "desc": "설치와 기본 구조",
+      "pages": [
+        "guide"
+      ]
+    }
+  ],
+  "search": "예제 서비스의 설치와 구조를 설명하는 개발자 문서 사이트. 사이드바, 목차, 코드 샘플이 있는 문서 화면."
+}

@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 19 custom skills for Claude Code to boost developer productivity.
+A collection of 24 custom skills for Claude Code to boost developer productivity.
 
 ## Installation
 
@@ -61,6 +61,21 @@ A collection of 19 custom skills for Claude Code to boost developer productivity
 |-------|-------------|---------|
 | [codex-claude-cursor-loop](./skills/codex-claude-cursor-loop/) | Claude + Codex + Cursor triple AI loop | `atelic@codex-claude-cursor-loop` |
 | [codex-claude-loop](./skills/codex-claude-loop/) | Claude + Codex dual AI loop | `atelic@codex-claude-loop` |
+
+### Env & Config
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [env-schema-guard](./skills/env-schema-guard/) | .env schema validation, drift and secret checks | `atelic@env-schema-guard` |
+
+### Writing & Session Continuity
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [write](./skills/write/) | Five-mode writing dispatcher (docs, docs site, unslop, handoff, worklist) | `atelic@write` |
+| [korean-humanizer](./skills/korean-humanizer/) | Korean AI-tone removal across five writing modes | `atelic@korean-humanizer` |
+| [orchestrate](./skills/orchestrate/) | Runs a worklist end to end with subagents | `atelic@orchestrate` |
+| [log](./skills/log/) | Searches past prompts, responses and transcripts | `atelic@log` |
 
 ### Documentation & Utilities
 

@@ -7,7 +7,7 @@
 ```
 👤 사용자: "로그인 기능을 OAuth 2.0으로 구현해줘"
 
-🤖 Claude: 
+🤖 Claude:
 [먼저 계획을 세움]
 - OAuth 2.0 플로우 설계
 - 보안 토큰 관리 방식
@@ -30,7 +30,25 @@ $ echo "Review this OAuth plan..." | codex exec -m gpt-5-codex --config model_re
 1. CSRF 토큰 검증 누락
 2. Refresh token 로테이션 필요
 
-계획을 수정할까요, 아니면 이대로 진행할까요?"
+계획을 수정하겠습니다..."
+
+[계획 수정 후 재검증 또는 바로 구현]
+👤 사용자: "구현해줘"
+
+🤖 Claude:
+[검증된 계획으로 구현 시작]
+- Edit/Write 도구로 코드 작성
+- 단계별로 구현
+...
+
+[구현 완료 후]
+"구현이 완료되었습니다. Codex로 코드 리뷰를 받겠습니다"
+
+$ echo "Review this implementation..." | codex exec --sandbox read-only
+
+[Codex 리뷰 결과]
+"Codex가 성능 개선 제안 1개를 발견했습니다. 적용하겠습니다..."
+[수정 완료]
 ```
 
 ### 2️⃣ 코드 리뷰 & 개선
@@ -42,58 +60,66 @@ $ echo "Review this OAuth plan..." | codex exec -m gpt-5-codex --config model_re
 [먼저 코드 분석]
 "몇 가지 개선점을 발견했습니다..."
 
-[Codex로 교차 검증]
+[Codex로 검증]
 $ echo "Review this code for bugs and performance..." | codex exec --sandbox read-only
 
-[양쪽 피드백 통합]
-"Claude 발견: 가독성 이슈 3개
- Codex 발견: 잠재적 메모리 누수 1개, 성능 최적화 2개
+[Codex 피드백 분석]
+"Codex 발견:
+- 잠재적 메모리 누수 1개
+- 성능 최적화 2개
+- 가독성 이슈 3개
 
-수정을 진행할까요?"
+수정을 진행하겠습니다"
 
 👤 사용자: "응"
 
 🤖 Claude:
-$ echo "Fix the identified issues..." | codex exec --sandbox workspace-write --full-auto
+[Edit/Write 도구로 코드 수정]
+"수정 완료! 다시 Codex로 검증하겠습니다..."
+
+$ echo "Verify the fixes..." | codex exec resume --last
 ```
 
-### 3️⃣ 버그 수정 (AI가 실수했을 때)
+### 3️⃣ 버그 수정
 
 ```
-👤 사용자: "Codex가 만든 코드에 버그가 있어"
+👤 사용자: "Claude가 만든 코드에 버그가 있어"
 
 🤖 Claude:
-"어떤 버그인지 확인했습니다. Codex가 실수했으므로 
-제가 수정하고 다시 Codex에게 검증받겠습니다"
+"어떤 버그인지 확인했습니다.
+수정하고 다시 Codex에게 검증받겠습니다"
 
 [Claude가 수정]
+[Edit/Write 도구로 코드 수정]
+
 [Codex로 재검증]
 $ echo "Verify this fix..." | codex exec resume --last
 
-"수정 완료! Codex가 확인했습니다. 
-다음 작업은 Codex와 계속할까요? (마지막 정리자 규칙)"
+[Codex 검증 통과]
+"수정 완료! Codex가 확인했습니다."
 ```
 
 ## 주요 명령어 패턴
 
-### 계획 검증
+### 1. 계획 검증 (Codex)
 ```bash
 echo "Review this plan: [계획내용]" | codex exec -m gpt-5-codex --config model_reasoning_effort="high" --sandbox read-only
 ```
 
-### 실행 (편집 필요)
+### 2. 구현 (Claude)
+Claude가 Edit/Write/Read 등의 도구를 사용하여 직접 코드 작성
+
+### 3. 코드 리뷰 (Codex)
 ```bash
-echo "Implement: [구현내용]" | codex exec -m gpt-5-codex --sandbox workspace-write --full-auto
+echo "Review this implementation: [구현 설명]" | codex exec --sandbox read-only
 ```
 
-### 이어서 작업
-```bash
-echo "Continue with next step" | codex exec resume --last
-```
+### 4. 수정 적용 (Claude)
+Claude가 Codex 피드백을 기반으로 코드 수정
 
-### 긴급 수정
+### 5. 재검증 (Codex)
 ```bash
-echo "Fix this bug: [버그설명]" | codex exec resume --last
+echo "Verify the fixes" | codex exec resume --last
 ```
 
 ## 언제 이 스킬을 쓰나?
@@ -113,55 +139,61 @@ echo "Fix this bug: [버그설명]" | codex exec resume --last
 
 ### 💡 Tip 1: 모델 선택
 - **gpt-5**: 빠른 일반 작업
-- **gpt-5-codex**: 복잡한 코드 분석
+- **gpt-5-codex**: 복잡한 코드 분석 (권장)
 
 ### 💡 Tip 2: Reasoning Effort
 - **low**: 간단한 검증
 - **medium**: 일반적인 작업 (권장)
 - **high**: critical한 로직, 보안 관련
 
-### 💡 Tip 3: 교차 리뷰 타이밍
+### 💡 Tip 3: 역할 분담
 ```
-작은 변경 → 간단히 확인
-중간 변경 → 상대 AI가 리뷰
-큰 변경 → 완전한 교차 검증
+Claude: 모든 코드 작성 및 수정
+Codex: 모든 검증 및 리뷰
 ```
 
-### 💡 Tip 4: 컨텍스트 유지
+### 💡 Tip 4: 반복 주기
 ```
-Codex가 마지막 수정 → Codex resume로 계속
-Claude가 마지막 수정 → Claude가 다음 계획
+구현 → 리뷰 → 수정 → 재검증
+작은 변경: 1회 리뷰
+중간 변경: 2-3회 반복
+큰 변경: 완전 검증까지 반복
 ```
 
 ## 실제 워크플로우 예시
 
 ```
 1. 👤 "결제 시스템 만들어줘"
-   
+
 2. 🤖 Claude가 계획 수립
    - Stripe API 통합
    - 웹훅 처리
    - 환불 로직
-   
+
 3. 🤖 Codex로 계획 검증
    $ codex exec ... --sandbox read-only
-   
+
 4. 📝 피드백: "웹훅 서명 검증 추가 필요"
-   
+
 5. 🤖 Claude가 계획 수정
-   
+
 6. ✅ 재검증 통과
-   
-7. 🔨 Codex가 구현
-   $ codex exec ... --sandbox workspace-write --full-auto
-   
-8. 👀 Claude가 코드 리뷰
-   "변수명 개선 제안 3개"
-   
-9. 🔧 Codex가 정리
-   $ codex exec resume --last
-   
-10. ✅ 완료! (다음은 Codex부터 시작)
+
+7. 🔨 Claude가 구현
+   Edit/Write 도구로 코드 작성
+
+8. 👀 Codex가 코드 리뷰
+   $ codex exec ... --sandbox read-only
+   "성능 이슈 1개, 보안 개선 2개"
+
+9. 🔧 Claude가 피드백 반영
+   Edit 도구로 코드 수정
+
+10. ✅ Codex 재검증
+    $ codex exec resume --last
+    "모든 이슈 해결됨!"
+
+11. ✅ 완료!
 ```
 
-핵심은 **"계획 → 검증 → 실행 → 리뷰 → 핸드오프"** 루프입니다! 🔄
+핵심은 **"계획 → 검증 → 구현 → 리뷰 → 수정 → 재검증"** 루프입니다! 🔄
