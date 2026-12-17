@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "allow_extra": false,
+  "vars": {
+    "NODE_ENV": {
+      "type": "string",
+      "enum": ["development", "test", "production"],
+      "default": "development",
+      "required": false
+    },
+    "PORT": {
+      "type": "port",
+      "default": "3000",
+      "min": 1,
+      "max": 65535
+    },
+    "DATABASE_URL": {
+      "type": "url",
+      "required": true,
+      "secret": true
+    },
+    "REDIS_URL": {
+      "type": "url",
+      "required_if": "CACHE_DRIVER=redis"
+    },
+    "CACHE_DRIVER": {
+      "type": "string",
+      "enum": ["memory", "redis"],
+      "default": "memory"
+    },
+    "JWT_SECRET": {
+      "type": "string",
+      "required": true,
+      "secret": true,
+      "min_length": 32
+    },
+    "SESSION_TTL_MINUTES": {
+      "type": "int",
+      "default": "60",
+      "min": 1,
+      "max": 10080
+    },
+    "API_BASE_URL": {
+      "type": "url",
+      "pattern": "^https://",
+      "required": true
+    },
+    "CONTACT_EMAIL": {
+      "type": "email"
+    },
+    "FEATURE_FLAGS": {
+      "type": "json",
+      "default": "{}"
+    },
+    "LOG_LEVEL": {
+      "type": "string",
+      "enum": ["debug", "info", "warn", "error"],
+      "default": "info"
+    },
+    "DEBUG": {
+      "type": "bool",
+      "default": "false"
+    },
+    "STORAGE_DRIVER": {
+      "type": "string",
+      "enum": ["local", "s3"],
+      "default": "local"
+    },
+    "S3_BUCKET": {
+      "type": "string",
+      "required_if": "STORAGE_DRIVER=s3"
+    }
+  }
+}
