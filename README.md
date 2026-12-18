@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 24 custom skills for Claude Code to boost developer productivity.
+A collection of 25 custom skills for Claude Code to boost developer productivity.
 
 ## Installation
 
@@ -67,6 +67,7 @@ A collection of 24 custom skills for Claude Code to boost developer productivity
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [env-schema-guard](./skills/env-schema-guard/) | .env schema validation, drift and secret checks | `atelic@env-schema-guard` |
+| [i18n-key-audit](./skills/i18n-key-audit/) | i18n locale key audit, placeholder and code-usage checks | `atelic@i18n-key-audit` |
 
 ### Writing & Session Continuity
 
