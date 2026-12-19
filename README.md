@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 25 custom skills for Claude Code to boost developer productivity.
+A collection of 26 custom skills for Claude Code to boost developer productivity.
 
 ## Installation
 
@@ -68,6 +68,12 @@ A collection of 25 custom skills for Claude Code to boost developer productivity
 |-------|-------------|---------|
 | [env-schema-guard](./skills/env-schema-guard/) | .env schema validation, drift and secret checks | `atelic@env-schema-guard` |
 | [i18n-key-audit](./skills/i18n-key-audit/) | i18n locale key audit, placeholder and code-usage checks | `atelic@i18n-key-audit` |
+
+### API & Contracts
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [openapi-diff-guard](./skills/openapi-diff-guard/) | OpenAPI 3.x breaking-change diff guard with CI exit codes | `atelic@openapi-diff-guard` |
 
 ### Writing & Session Continuity
 
