@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 26 custom skills for Claude Code to boost developer productivity.
+A collection of 27 custom skills for Claude Code to boost developer productivity.
 
 ## Installation
 
@@ -74,6 +74,12 @@ A collection of 26 custom skills for Claude Code to boost developer productivity
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [openapi-diff-guard](./skills/openapi-diff-guard/) | OpenAPI 3.x breaking-change diff guard with CI exit codes | `atelic@openapi-diff-guard` |
+
+### Database & Migrations
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [sql-migration-guard](./skills/sql-migration-guard/) | Static risk analyzer for SQL migrations (DROP/TRUNCATE, locks, non-concurrent indexes) with CI exit codes | `atelic@sql-migration-guard` |
 
 ### Writing & Session Continuity
 
