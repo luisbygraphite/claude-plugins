@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 27 custom skills for Claude Code to boost developer productivity.
+A collection of 28 custom skills for Claude Code to boost developer productivity.
 
 ## Installation
 
@@ -80,6 +80,12 @@ A collection of 27 custom skills for Claude Code to boost developer productivity
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [sql-migration-guard](./skills/sql-migration-guard/) | Static risk analyzer for SQL migrations (DROP/TRUNCATE, locks, non-concurrent indexes) with CI exit codes | `atelic@sql-migration-guard` |
+
+### Security Headers
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [csp-header-audit](./skills/csp-header-audit/) | CSP and security header auditor for _headers, vercel.json, netlify.toml, next.config, nginx, HTML meta | `atelic@csp-header-audit` |
 
 ### Writing & Session Continuity
 
