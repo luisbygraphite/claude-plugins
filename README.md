@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A collection of 28 custom skills for Claude Code to boost developer productivity.
+A collection of 29 custom skills for Claude Code to boost developer productivity.
 
 ## Installation
 
@@ -86,6 +86,12 @@ A collection of 28 custom skills for Claude Code to boost developer productivity
 | Skill | Description | Install |
 |-------|-------------|---------|
 | [csp-header-audit](./skills/csp-header-audit/) | CSP and security header auditor for _headers, vercel.json, netlify.toml, next.config, nginx, HTML meta | `atelic@csp-header-audit` |
+
+### Container & Docker
+
+| Skill | Description | Install |
+|-------|-------------|---------|
+| [dockerfile-audit](./skills/dockerfile-audit/) | Static Dockerfile auditor for security, reproducibility, cache and image-size issues with CI exit codes | `atelic@dockerfile-audit` |
 
 ### Writing & Session Continuity
 
